@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>quer sair comigo?</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffd6e8 0%, #ff9ecb 100%);
+    font-family: 'Press Start 2P', monospace;
+    overflow-x: hidden;
+    position: relative;
+    padding: 20px 0;
+  }
+
+  .cloud {
+    position: absolute;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .card {
+    background: repeating-conic-gradient(#ffb3d6 0% 25%, #ff9ecb 0% 50%) 50% / 20px 20px;
+    border: 6px solid #fff;
+    outline: 6px solid #e0538a;
+    border-radius: 10px;
+    padding: 36px 26px;
+    text-align: center;
+    width: 340px;
+    max-width: 90vw;
+    box-shadow: 0 10px 0 rgba(153, 53, 86, 0.3);
+    position: relative;
+    z-index: 2;
+  }
+
+  .cat {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 18px;
+    background: #1a1a1a;
+    border: 6px solid #e0538a;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+  }
+
+  h1 {
+    color: #4a1b0c;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 26px;
+    text-shadow: 2px 2px 0 #fff;
+  }
+
+  p.sub {
+    color: #72243e;
+    font-size: 9px;
+    line-height: 1.9;
+    margin: -12px 0 20px;
+  }
+
+  .buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+    min-height: 60px;
+    position: relative;
+  }
+
+  .btn-main {
+    background: #d4537e;
+    color: #fff;
+    border: 4px solid #4a1528;
+    border-radius: 8px;
+    padding: 16px 30px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #72243e;
+    transition: transform 0.1s;
+  }
+  .btn-main:active { transform: translateY(4px); box-shadow: 0 2px 0 #72243e; }
+  .btn-main:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  #noBtn {
+    background: #fff;
+    color: #993556;
+    border: 3px solid #d4537e;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-family: 'Press Start 2P', monospace;
+    cursor: pointer;
+    position: relative;
+    transition: font-size 0.15s, padding 0.15s;
+  }
+
+  #status {
+    margin-top: 22px;
+    font-size: 9px;
+    color: #72243e;
+    letter-spacing: 1px;
+  }
+
+  .step { display: none; animation: pop 0.4s ease; }
+  .step.active { display: block; }
+
+  @keyframes pop {
+    from { transform: scale(0.5); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  input[type="date"] {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 11px;
+    padding: 12px;
+    border: 3px solid #d4537e;
+    border-radius: 8px;
+    background: #fff;
+    color: #72243e;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .opt {
+    background: #fff;
+    border: 3px solid #d4537e;
+    border-radius: 8px;
+    padding: 12px 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #72243e;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .opt.selected {
+    background: #d4537e;
+    color: #fff;
+  }
+  .opt .emoji { font-size: 16px; }
+
+  #errorMsg {
+    color: #791f1f;
+    font-size: 9px;
+    margin: -10px 0 16px;
+    display: none;
+  }
+
+  .summary-box {
+    background: #fff;
+    border: 3px solid #d4537e;
+    border-radius: 8px;
+    padding: 14px;
+    text-align: left;
+    font-size: 10px;
+    color: #72243e;
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  .heart-big { font-size: 54px; margin-bottom: 10px; }
+
+  .final-msg {
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    line-height: 1.9;
+    color: #4a1b0c;
+    text-align: left;
+    background: #fff;
+    border: 3px solid #d4537e;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- STEP 1: pergunta -->
+  <div class="step active" id="step1">
+    <div class="cat">🐱</div>
+    <h1>quer sair comigo?</h1>
+    <div class="buttons">
+      <button class="btn-main" onclick="goTo('step2')">SIM</button>
+      <button id="noBtn">nao</button>
+    </div>
+    <div id="status">tentativas de fuga: <span id="count">0</span></div>
+  </div>
+
+  <!-- STEP 2: data -->
+  <div class="step" id="step2">
+    <div class="cat">📅</div>
+    <h1>escolha uma data</h1>
+    <input type="date" id="dateInput">
+    <div id="errorDate" style="color:#791f1f; font-size:9px; margin:-10px 0 16px; display:none;">escolhe uma data primeiro</div>
+    <button class="btn-main" onclick="confirmDate()">proximo</button>
+  </div>
+
+  <!-- STEP 3: atividades -->
+  <div class="step" id="step3">
+    <div class="cat">💗</div>
+    <h1>o que vc quer fazer?</h1>
+    <p class="sub">(pode marcar mais de uma)</p>
+    <div class="options" id="optionsList">
+      <div class="opt" data-value="Cinema"><span class="emoji">🎬</span> cinema</div>
+      <div class="opt" data-value="Cafezinho"><span class="emoji">☕</span> cafezinho</div>
+      <div class="opt" data-value="Parque de jogos"><span class="emoji">🎮</span> parque de jogos</div>
+      <div class="opt" data-value="Picnic"><span class="emoji">🧺</span> picnic</div>
+      <div class="opt" data-value="Passeio ao ar livre"><span class="emoji">🌳</span> passeio ao ar livre</div>
+      <div class="opt" data-value="Jantar"><span class="emoji">🍝</span> jantar</div>
+    </div>
+    <div id="errorMsg">escolhe uma opcao</div>
+    <button class="btn-main" onclick="confirmOptions()">proximo</button>
+  </div>
+
+  <!-- STEP 4: resumo -->
+  <div class="step" id="step4">
+    <div class="cat">✅</div>
+    <h1>confere ai</h1>
+    <div class="summary-box">
+      <div><strong>data:</strong> <span id="sumDate"></span></div>
+      <div><strong>rolê:</strong> <span id="sumOption"></span></div>
+    </div>
+    <button class="btn-main" id="sendBtn" onclick="sendEmail()">confirmar e enviar</button>
+  </div>
+
+  <!-- STEP 5: mensagem final -->
+  <div class="step" id="step5">
+    <div class="heart-big">💌</div>
+    <h1 id="finalTitle">combinado!</h1>
+    <div class="final-msg" id="finalMsgBox"></div>
+  </div>
+
+</div>
+
+<script>
+  const noBtn = document.getElementById('noBtn');
+  const card = document.querySelector('.card');
+  let count = 0;
+  const countEl = document.getElementById('count');
+  let selectedOption = null;
+
+  // 1) Crie um formulário em https://formspree.io (gratuito) apontando pro seu email.
+  // 2) Copie o endpoint do tipo "https://formspree.io/f/xxxxxxxx" e cole abaixo.
+  const FORMSPREE_ENDPOINT = "https://formspree.io/f/maewbwqo";
+
+  const FINAL_MESSAGE = "Eu te acho incrível em muitos aspectos, mas principalmente na sua perseverança, adoro quando vc fica animada falando do que gosta kkkk, sempre me surpreendo com as suas informações aleatórias e como você faz questão de perguntar coisas sobre mim, até as mais simples, por exemplo como foi meu dia. Gosto também da sua sinceridade, vc não tem medo de falar o que pensa e eu amo esse detalhe em vc. O mais importante de tudo é como vc é temente a Deus, eu percebo como para vc servir na casa do Senhor é uma honra imensa e o quanto vc tem cuidado. Não se cobre demais nem se diminua, gosto bastante de vc. Posso não ser a pessoa mais alta ou a mais forte kkkkkk, mas o que estiver ao meu alcance eu farei por vc.";
+
+  function moveButton() {
+    const cardRect = card.getBoundingClientRect();
+    const currentSize = Math.max(9 - count * 0.6, 5);
+    noBtn.style.fontSize = currentSize + 'px';
+    noBtn.style.padding = Math.max(8 - count * 0.5, 3) + 'px ' + Math.max(16 - count, 6) + 'px';
+
+    const btnW = noBtn.offsetWidth;
+    const btnH = noBtn.offsetHeight;
+    const padding = 16;
+
+    const maxX = cardRect.width - btnW - padding;
+    const maxY = cardRect.height - btnH - padding;
+
+    const x = Math.random() * maxX + padding / 2;
+    const y = Math.random() * maxY + padding / 2;
+
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    count++;
+    countEl.textContent = count;
+
+    if (count >= 12) {
+      noBtn.style.opacity = '0';
+      noBtn.style.pointerEvents = 'none';
+    }
+  }
+
+  noBtn.addEventListener('mouseenter', moveButton);
+  noBtn.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    moveButton();
+  }, { passive: false });
+
+  function goTo(stepId) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(stepId).classList.add('active');
+  }
+
+  function confirmDate() {
+    const val = document.getElementById('dateInput').value;
+    const err = document.getElementById('errorDate');
+    if (!val) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+    goTo('step3');
+  }
+
+  document.querySelectorAll('.opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      selectedOption = opt.dataset.value;
+      document.getElementById('errorMsg').style.display = 'none';
+    });
+  });
+
+  function confirmOptions() {
+    const err = document.getElementById('errorMsg');
+    if (!selectedOption) {
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    const dateVal = document.getElementById('dateInput').value;
+    const [y, m, d] = dateVal.split('-');
+    document.getElementById('sumDate').textContent = `${d}/${m}/${y}`;
+    document.getElementById('sumOption').textContent = selectedOption;
+
+    goTo('step4');
+  }
+
+  async function sendEmail() {
+    const btn = document.getElementById('sendBtn');
+    const dateVal = document.getElementById('dateInput').value;
+    const [y, m, d] = dateVal.split('-');
+    const dateStr = `${d}/${m}/${y}`;
+
+    btn.disabled = true;
+    btn.textContent = 'enviando...';
+
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'ela disse SIM! 💌',
+          data_escolhida: dateStr,
+          role_escolhido: selectedOption
+        })
+      });
+
+      if (!res.ok) throw new Error('falha no envio');
+
+      document.getElementById('finalTitle').textContent = 'combinado!';
+      document.getElementById('finalMsgBox').textContent = FINAL_MESSAGE;
+    } catch (e) {
+      document.getElementById('finalTitle').textContent = 'ih, deu ruim :(';
+      document.getElementById('finalMsgBox').textContent =
+        'Escolhemos tudo certinho, mas não consegui enviar agora. Tenta de novo em alguns segundos ou me chama direto!';
+      btn.disabled = false;
+      btn.textContent = 'confirmar e enviar';
+      goTo('step5');
+      return;
+    }
+
+    goTo('step5');
+  }
+
+  for (let i = 0; i < 8; i++) {
+    const cloud = document.createElement('div');
+    cloud.className = 'cloud';
+    const size = Math.random() * 60 + 30;
+    cloud.style.width = size + 'px';
+    cloud.style.height = size * 0.6 + 'px';
+    cloud.style.left = Math.random() * 100 + 'vw';
+    cloud.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(cloud);
+  }
+</script>
+
+</body>
+</html>
